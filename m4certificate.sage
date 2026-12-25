@@ -1,4 +1,4 @@
-# m4certificate.sage -- certificate program of the paper "Hankel determinants of 3-Mahler products modulo 9: an automaton at the gaps"
+# m4certificate.sage -- certificate program of the paper "A finite automaton for the Hankel determinants modulo 9 of 3-Mahler products"
 # (G.-N. Han).  Standalone SageMath script.
 #
 #   sage m4certificate.sage                   the examples: Corollary 1.3 and Examples 5.3, 5.4, 5.5   (a few seconds)

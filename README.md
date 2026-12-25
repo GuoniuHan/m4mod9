@@ -1,4 +1,4 @@
-# Hankel determinants of 3-Mahler products modulo 9: an automaton at the gaps
+# A finite automaton for the Hankel determinants modulo 9 of 3-Mahler products
 
 **Guo-Niu Han**, December 25, 2026
 
@@ -116,5 +116,5 @@ The program `m4certificate.sage` is released under the MIT License (see
 [`LICENSE`](LICENSE)). The paper (`m4mod9.tex`, `m4mod9.pdf`) is not covered by this
 license: © 2026 Guo-Niu Han, all rights reserved.
 
-If you use the program, please cite the paper: G.-N. Han, *Hankel determinants of
-3-Mahler products modulo 9: an automaton at the gaps*, preprint, 2026.
+If you use the program, please cite the paper: G.-N. Han, *A finite automaton for the
+Hankel determinants modulo 9 of 3-Mahler products*, preprint, 2026.

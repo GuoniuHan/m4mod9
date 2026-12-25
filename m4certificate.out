@@ -1,0 +1,25 @@
+Corollary 1.3: rho = [1,0,1,1], f = xG
+   degrees of the partial quotients: [2], then the period [1,2]
+   Lambda_j mod 9 for the gap classes: Lambda_2 = 6
+   reduced automaton: 15 generators instead of 45 coordinates, orbit of 2 element(s)
+   the law (1.5) holds: OK
+   Lambda_(2+2k) is the output of the automaton with the states a, b of Section 5.2: OK
+Example 5.3: rho = [1,1,-2,1,1,-2], f = G
+   degrees of the partial quotients: [1], then the period [2,1,2,1]
+   Lambda_j mod 9 for the gap classes: Lambda_1 = 6, Lambda_3 = 3
+   reduced automaton: 8 generators instead of 84 coordinates, orbit of 1 element(s)
+   the law (1.5) holds: OK
+   Lambda_(1+4k) = 6, Lambda_(3+4k) = 3 for every k: OK
+Example 5.4: rho = [1,-3,-2,-2], f = (G-1)/x
+   degrees of the partial quotients: [2], then the period [1,1,1,1,1,2,2,1,1,1,1,1,2,2]
+   Lambda_j mod 9 for the gap classes: Lambda_6 = 3, Lambda_7 = 6, Lambda_13 = 3, Lambda_14 = 6
+   reduced automaton: 63 generators instead of 228 coordinates, orbit of 1 element(s)
+   the law (1.5) holds: OK
+   Lambda_(c+14k) = 3, 6, 3, 6 for c = 6, 7, 13, 14 and every k: OK
+Example 5.5: rho = [1,-2,1,1,0,3], f = (G-1)/x
+   degrees of the partial quotients: [1], then the period [1,1,3,1,1,1,1,1,1,3,1,1,1,1]
+   Lambda_j mod 9 for the gap classes: Lambda_3 = 6, Lambda_10 = 3
+   reduced automaton: 56 generators instead of 228 coordinates, orbit of 5 element(s)
+   the law (1.5) holds: OK
+   and Lambda_3 = 0 for rho = [1,1,1,1]: OK
+all the examples are certified

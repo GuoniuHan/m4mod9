@@ -1,0 +1,720 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,color}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Hankel determinants of 3-Mahler products modulo 9},pdfauthor={Guo-Niu Han}}
+
+\newcommand{\redtext}[1]{{\color{red}#1}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cL}{\mathcal{L}}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+
+\newtheorem{Theorem}{Theorem}[section]
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Corollary}[Theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{Example}[Theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{Remark}[Theorem]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Hankel determinants of $3$-Mahler products modulo $9$]
+{Hankel determinants of $3$-Mahler products modulo $9$:\\ an automaton at the gaps}
+
+\author{Guo-Niu Han}
+\address{I.R.M.A., UMR 7501, Universit\'e de Strasbourg et CNRS,
+7 rue Ren\'e-Descartes, F-67084 Strasbourg, France}
+\email{guoniu.han@unistra.fr}
+\thanks{Draft, December 2026. The proofs have not yet been fully checked by the author; this will be done before journal
+submission.}
+
+\date{December 25, 2026}
+
+\keywords{Hankel determinant, Mahler function, continued fraction over a finite field, automatic sequence, $3$-adic valuation}
+\subjclass[2020]{Primary 11B85, 11C20; Secondary 11A55, 11T55, 15B05}
+
+\begin{abstract}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$, let $G(x)=\prod_{k\ge0}\rho(x^{3^k})$, and let $f$ be one of the series $G$, $(G-1)/x$ and $xG$.
+Modulo~$3$ we have $G^2=1/\rho$. Hence, if $\rho$ is not a square modulo~$3$, the Hankel determinant $H_n(f)$ is prime to~$3$ exactly when $n$ is the degree of the
+denominator of a convergent of an ultimately periodic continued fraction over~$\F_3(z)$. The other integers~$n$ form the \emph{gaps}. We show that at the two
+ends of a gap $H_n(f)$ has $3$-adic valuation~$1$ if and only if a certain integer~$\Lambda_j$, computed from a lift of the convergent denominator, is not divisible
+by~$9$. Along each residue class of~$j$ modulo the period, the residues of~$\Lambda_j$ modulo~$9$ form a $3$-automatic sequence, given by an explicit automaton
+built from the Frobenius map and the functional equation $G(x)=\rho(x)G(x^3)$. Consequently, for a given~$\rho$, a finite computation, which depends only on $\rho$
+modulo~$9$, decides whether $H_n(f)$ has $3$-adic valuation~$1$ at every gap after the first convergent; when this holds, $H_n(f)\ne0$ for every $n\ge1$
+if $f=G$, and for every $n\ge2$ if $f=xG$. As applications we give polynomials of arbitrarily large degree with this property, and the complete answer for
+the classes of~$\rho$ modulo~$9$ of small degree.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================================================================
+\section{Introduction}\label{sec:intro}
+
+For a power series $F=\sum_{m\ge0}F_mx^m$ the \emph{Hankel determinants} are $H_n(F)=\det(F_{i+l})_{0\le i,l\le n-1}$, with $H_0(F)=1$. Let $\rho(x)=1+c_1x+\cdots+c_rx^r\in\Z[x]$ and
+\begin{equation}\label{eq:G}
+G(x)=\prod_{k\ge0}\rho\bigl(x^{3^k}\bigr)=\sum_{m\ge0}g_mx^m,\qquad G(x)=\rho(x)\,G(x^3).
+\end{equation}
+Such a \emph{Mahler product} is the generating function of a $3$-regular sequence \cite{AS92}. The nonvanishing of all the $H_n(G)$ means that the continued fraction of
+the Laurent series $z^{-1}G(z^{-1})$ over~$\Q$ has all its partial quotients of degree~$1$, and Hankel determinants of Mahler functions are used to study the
+irrationality exponents of their values \cite{BHWY,Bad}. For $\deg\rho=2$ many cases are known: Badziahin \cite{Bad} proved $H_n(G)\ne0$ for every~$n$ for several
+infinite families of $(c_1,c_2)$ and found families for which some $H_n(G)$ vanishes, and Badziahin and Eggins \cite{BE22} gave, for every prime $p\ge3$, congruences on
+$(c_1,c_2)$ modulo~$p$ which imply that no $H_n(G)$ vanishes. In base~$2$ the Hankel determinants of the Thue--Morse sequence and of related sequences were studied in \cite{APWW,p84,p94,p113}; for Stern's diatomic
+sequence, which is a base-$2$ Mahler product with a shift, the nonvanishing was proved in \cite{HanStern} by computing the $2$-adic valuation of~$H_n$
+(the \emph{lifting method}).
+
+In this paper the base is~$3$ and the prime is~$3$. We consider the three series
+\begin{equation}\label{eq:fsigma}
+f_0=G,\qquad f_1=\frac{G-1}{x},\qquad f_{-1}=xG,\qquad\text{that is}\qquad f_\sigma=\sum_{m\ge0}g_{m+\sigma}x^m\quad(\sigma\in\{0,1,-1\}),
+\end{equation}
+with $g_m=0$ for $m<0$. A bar denotes the reduction modulo~$3$. In characteristic~$3$ the functional equation~\eqref{eq:G} gives $\bar G=\bar\rho\,\bar G(x)^3$,
+so that
+$$
+\bar\rho\,\bar G^{\,2}=1 .
+$$
+If $\bar\rho$ is not a square in $\F_3[x]$, the Laurent series
+\begin{equation}\label{eq:u}
+u_\sigma=\sum_{m\ge0}\bar g_{m+\sigma}\,z^{-m-1}\in\F_3((z^{-1}))
+\end{equation}
+is therefore a quadratic irrationality over $\F_3(z)$, and its continued fraction $u_\sigma=[0;a_1,a_2,\dots]$ is ultimately periodic \cite{Artin}. Let
+$q_j$ be the denominator of the $j$-th convergent, $s_j=\deg q_j$ and $d_j=\deg a_j$, so that $s_0=0$ and $s_j=d_1+\cdots+d_j$. It is classical
+(see \cite[Thm.~2.1]{p94} and Lemma~\ref{lem:hank3}) that $H_n(\bar f_\sigma)\ne0$ if and only if $n$ is one of the~$s_j$. The integers~$n$ with
+$s_j<n<s_{j+1}$ for some~$j$ are called \emph{gaps}, and those between $s_j$ and $s_{j+1}$ form \emph{the gap after~$s_j$}. Our first result describes the determinants modulo~$9$ at the gaps.
+
+\begin{Theorem}\label{th:main}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$ and $\bar\rho$ not a square in $\F_3[x]$, let $\sigma\in\{0,1,-1\}$, and let $a_j,q_j,s_j,d_j$ be as above for~$u_\sigma$.
+\begin{enumerate}
+\item[(i)] For $n\ge0$, $3\nmid H_n(f_\sigma)$ if and only if $n$ is one of the $s_j$.
+\item[(ii)] Let $j\ge0$ with $d=d_{j+1}\ge2$, and let $Q\in\Z[z]$ with $\bar Q=q_j$ and $\deg Q\le s_j+d-2$. The integer
+\begin{equation}\label{eq:Lambda}
+\Lambda_j=\sum_{i,l\ge0}Q_iQ_l\,g_{i+l+\sigma}
+\end{equation}
+is divisible by~$3$, and its class modulo~$9$ does not depend on the choice of~$Q$. Moreover $\nu_3\bigl(H_{s_j+r}(f_\sigma)\bigr)\ge\min(r,d-r)$ for $1\le r\le d-1$, and
+for $r\in\{1,d-1\}$
+$$
+\nu_3\bigl(H_{s_j+r}(f_\sigma)\bigr)=1\iff\Lambda_j\not\equiv0\pmod9 .
+$$
+\item[(iii)] Consequently,
+\begin{equation}\label{eq:law}
+\nu_3\bigl(H_n(f_\sigma)\bigr)=[\,n\text{ is a gap}\,]\qquad\text{for every }n\ge s_1
+\end{equation}
+if and only if $d_j\le3$ for every $j\ge2$ and $\Lambda_j\not\equiv0\pmod9$ for every $j\ge1$ with $d_{j+1}\ge2$. When this holds, $H_n(f_\sigma)\ne0$ for every $n\ge s_1$.
+\end{enumerate}
+\end{Theorem}
+
+Here $[P]$ is $1$ if $P$ holds and $0$ otherwise, and $\nu_3$ is the $3$-adic valuation, with $\nu_3(0)=\infty$. For the gap after $s_0=0$, if there is one, we may take $Q=1$ in~(ii),
+so that $\Lambda_0=g_\sigma=H_1(f_\sigma)$. This first gap is left out of the law~\eqref{eq:law}, because $H_1(xG)=0$ for every~$\rho$.
+For $\sigma=0$ we have $s_1=1$; for $\sigma=-1$ we have $s_1=2$; for $\sigma=1$ we have $s_1=1$ if $3\nmid c_1$. So, when it holds, the law~\eqref{eq:law} gives
+$H_n(G)\ne0$ for every $n\ge1$, $H_n(xG)\ne0$ for every $n\ge2$, and, when $3\nmid c_1$, $H_n((G-1)/x)\ne0$ for every $n\ge1$.
+
+If all the $d_j$ $(j\ge2)$ are equal to~$1$, there is no gap after~$s_1$, and (i) alone shows that $H_n(f_\sigma)$ is prime to~$3$ for every $n\ge s_1$. For $f=G$ and $\deg\rho\le2$ this is always the case
+when $\bar\rho$ is not a square (Theorem~\ref{th:tables}(i)), and the nonvanishing is then contained in the case $p=3$ of~\cite{BE22}. When there are gaps, Theorem~\ref{th:main} reduces the law~\eqref{eq:law} to infinitely many conditions
+$\Lambda_j\not\equiv0\pmod 9$. Our second result shows that these conditions are produced by a finite automaton.
+
+\begin{Theorem}\label{th:auto}
+Under the hypotheses of Theorem~\ref{th:main}, suppose that $a_{i+\ell}=a_i$ for every $i>j_0$, where $j_0\ge1$ and $\ell\ge1$, and call an
+integer $c$ with $j_0\le c<j_0+\ell$ and $d_{c+1}\ge2$ a \emph{gap class}. Then for every gap class~$c$ the sequence $(\Lambda_{c+\ell k}\bmod9)_{k\ge0}$ is $3$-automatic. More precisely,
+there are an integer $N$, matrices $M_0,M_1,M_2\in(\Z/9\Z)^{N\times N}$, a vector $V_0\in(\Z/9\Z)^N$ and linear forms $\varphi_c$ on $(\Z/9\Z)^N$, all explicit (Section~\ref{sec:auto}),
+such that
+$$
+\Lambda_{c+\ell k}\equiv\varphi_c\bigl(M_{e_0}M_{e_1}\cdots M_{e_m}V_0\bigr)\pmod9\qquad\text{for }k=e_0+3e_1+\cdots+3^me_m,\ e_i\in\{0,1,2\}.
+$$
+In particular the law~\eqref{eq:law} holds if and only if $d_j\le3$ for $2\le j\le j_0+\ell$, $\Lambda_j\not\equiv0\pmod 9$ for the $j<j_0+\ell$ with $j\ge1$ and $d_{j+1}\ge2$, and
+$\varphi_c(V)\ne0$ for every gap class~$c$ and every $V$ in the orbit of $\{M_1V_0,M_2V_0\}$ under the monoid generated by $M_0,M_1,M_2$. This orbit is finite, so the
+law is decided by a finite computation. It depends only on $\rho$ modulo~$9$.
+\end{Theorem}
+
+The proof uses three ingredients. The powers of the period matrix of the continued fraction give the convergent denominators $q_{c+\ell k}$, as the powers of the fundamental
+unit give the solutions of Pell's equation; the Frobenius map $z\mapsto z^3$ relates the $(3k+e)$-th power to the $k$-th one; and the functional
+equation~\eqref{eq:G} relates the coefficients of~$G$ at the indices $3m+e$ to those at the indices~$m$ (a Cartier operator). The integers $\Lambda_j$ are taken modulo~$9$,
+where $\Z/9\Z$ is not a field, and the point is that the class of $\Lambda_j$ does not depend on the lift of~$q_j$ (Theorem~\ref{th:main}(ii)); so we may choose the lifts
+which follow the Frobenius recursion. For comparison, a theorem of Denef and Lipshitz \cite[Thm.~3.1]{DL87} implies that the coefficients modulo~$p^s$ of a power series with
+coefficients in~$\Z_p$, algebraic over $\Z_p[x]$, are produced by a finite automaton; here the automaton produces determinants.
+
+For a given~$\rho$ the computation is short (Section~\ref{sec:examples}): in the examples below the automaton, once reduced, has at most five states. Here is the simplest one.
+
+\begin{Corollary}\label{cor:ex1}
+Let $\rho=1+x^2+x^3$. Then $H_1(xG)=0$, and for every $n\ge2$
+$$
+\nu_3\bigl(H_n(xG)\bigr)=[\,n\equiv1\pmod3\,] ;
+$$
+in particular $H_n(xG)\ne0$ for every $n\ge2$. Moreover, at the gap $n=3k+4$ $(k\ge0)$ the integer of Theorem~\ref{th:main} is
+$\Lambda_{2+2k}\equiv-3\,\delta(k+1)\pmod9$, where $\delta(m)\in\{1,2\}$ is the last nonzero digit of~$m$ in base~$3$.
+\end{Corollary}
+
+Since the law depends only on $\rho$ modulo~$9$, every statement of this kind holds for infinitely many polynomials, of arbitrarily large degree. Running the automaton on all
+the classes of small degree gives complete answers. We quote three of them; Theorem~\ref{th:tables} has a fourth one, for $f=G$ in degree~$5$.
+
+\begin{Theorem}\label{th:intro:families}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$.
+\begin{enumerate}
+\item[(i)] Suppose $c_1\equiv0$, $c_2\equiv1$, $c_3\not\equiv0\pmod3$ and $c_i\equiv0\pmod9$ for every $i\ge4$. Then
+$\nu_3(H_n(xG))=[\,n\equiv1\pmod3\,]$ for every $n\ge2$ if and only if $c_3\equiv1,4,5,8\pmod9$; in that case $H_n(xG)\ne0$ for every $n\ge2$.
+\item[(ii)] Suppose $c_1\equiv0$, $c_2\equiv1$, $c_3\not\equiv0\pmod3$ and $c_i\equiv0\pmod9$ for every $i\ge4$. Then
+$\nu_3(H_n((G-1)/x))=[\,n\equiv1,8\pmod9\,]$ for every $n\ge2$ if and only if either $c_1\equiv0\pmod9$ and $c_3\equiv1,4,5,8\pmod9$, or
+$c_1\equiv3,6\pmod9$ and $c_3\equiv2,7\pmod9$. In that case $H_n((G-1)/x)\ne0$ for every $n\ge2$, while $H_1((G-1)/x)=c_1$; for $c_1=0$ it is the only zero.
+\item[(iii)] If $\bar\rho$ is not a square and $c_i\equiv0\pmod 9$ for every $i\ge5$, then either $3\nmid H_n(G)$ for every $n\ge1$ (this happens for exactly twenty classes of~$\rho$ modulo~$3$, listed in
+Theorem~\ref{th:tables}), or $\nu_3(H_n(G))\ge2$ for some $n\ge1$.
+\end{enumerate}
+\end{Theorem}
+
+Statements (i) and~(ii), and the complete answer for $f=xG$ in degree at most~$4$ modulo~$9$ (Theorem~\ref{th:tables}(iii)), were first found in the long work
+\cite{HanMahler}, from which this paper is extracted; they are proved again here, with the programs of this paper. Statement~(iii) says that for $f=G$ the law~\eqref{eq:law}
+with gaps needs a polynomial of degree at least~$5$ modulo~$9$; the complete answer in degree~$5$ is Theorem~\ref{th:tables}(iv), and an example is given in
+Section~\ref{sec:examples}.
+
+\emph{Organization.} Section~\ref{sec:cf} recalls the continued fractions over~$\F_3$ and proves~(i) of Theorem~\ref{th:main}. Section~\ref{sec:gap} proves the rest of
+Theorem~\ref{th:main}, by a corank argument for symmetric matrices over $\Z_{(3)}$. Section~\ref{sec:auto} constructs the automaton and proves Theorem~\ref{th:auto}.
+Section~\ref{sec:examples} is devoted to examples: two classes without gaps, with their $J$-fractions modulo~$3$, then Corollary~\ref{cor:ex1}, then three other examples
+with gaps. Section~\ref{sec:tables} gives the complete answers in small degree and proves Theorem~\ref{th:intro:families}. Section~\ref{sec:final} discusses what is not
+covered: partial quotients of degree at least~$4$, the determinants modulo~$27$, and other primes and bases.
+
+The program \texttt{m4certificate.sage} (in Sage) is available at \url{https://github.com/GuoniuHan/m4mod9}. It is part of the proofs of Corollary~\ref{cor:ex1},
+of Examples~\ref{ex:G}, \ref{ex:Gm1} and~\ref{ex:d3}, and of Theorem~\ref{th:tables}.
+
+%=====================================================================================================================
+\section{Continued fractions over \texorpdfstring{$\F_3$}{F3}}\label{sec:cf}
+
+\subsection{Notation}
+Let $K=\F_3$ and $\cL=K((z^{-1}))$. For $0\ne w\in\cL$ let $\deg w$ be the largest $k$ with $[z^k]w\ne0$, and $|w|=3^{\deg w}$, $|0|=0$; this absolute value is
+multiplicative and ultrametric. The polynomial part $\lfloor w\rfloor\in K[z]$ is the sum of the terms $z^k$, $k\ge0$, of~$w$, and $\Res w$ is the coefficient of~$z^{-1}$.
+
+For a power series $F=\sum_mF_mx^m$ (over $\Z$ or over $K$) and a polynomial $Q=\sum_mQ_mz^m$ put
+\begin{equation}\label{eq:pair}
+L_F(Q)=\sum_{m\ge0}Q_mF_m,\qquad\text{so that}\qquad L_F(Q)=\Res\bigl(Q\hat F\bigr)\ \text{ over }K,\quad\hat F=\sum_{m\ge0}F_mz^{-m-1}.
+\end{equation}
+Then $H_n(F)=\det\bigl(L_F(z^{i+l})\bigr)_{0\le i,l\le n-1}$. For the series of~\eqref{eq:fsigma} we use the linear form on Laurent polynomials
+\begin{equation}\label{eq:L}
+L\Bigl(\sum_tP_tz^t\Bigr)=\sum_tP_t\,g_t\qquad(g_t=0\text{ for }t<0),\qquad\text{so that}\qquad L_{f_\sigma}(Q)=L(z^\sigma Q).
+\end{equation}
+In particular the integer~\eqref{eq:Lambda} is $\Lambda_j=L_{f_\sigma}(Q^2)=L(z^\sigma Q^2)$, and $\hat{\bar f}_\sigma=u_\sigma$.
+
+\subsection{Continued fractions}
+Let $u\in\cL$ with $|u|<1$ and $u\notin K(z)$. Put $\zeta_1=1/u$, $a_j=\lfloor\zeta_j\rfloor$ and $\zeta_{j+1}=1/(\zeta_j-a_j)$; then $\deg a_j\ge1$ and
+$u=[0;a_1,a_2,\dots]$. With $p_{-1}=1$, $p_0=0$, $q_{-1}=0$, $q_0=1$, $p_j=a_jp_{j-1}+p_{j-2}$, $q_j=a_jq_{j-1}+q_{j-2}$, one has $s_j=\deg q_j=d_1+\cdots+d_j$ and, as for real
+numbers, $p_jq_{j-1}-p_{j-1}q_j=\pm1$ and
+\begin{equation}\label{eq:err}
+\eta_j:=q_ju-p_j,\qquad |\eta_j|=3^{-s_{j+1}}\qquad(j\ge0).
+\end{equation}
+
+\begin{Lemma}[best approximation]\label{lem:best}
+Let $j\ge0$, let $Q\in K[z]$ be nonzero with $\deg Q<s_{j+1}$, and let $P\in K[z]$. Then $|Qu-P|\ge3^{-s_{j+1}}$.
+\end{Lemma}
+
+\begin{proof}
+As $p_jq_{j+1}-p_{j+1}q_j=\pm1$, we can write $Q=\alpha q_j+\beta q_{j+1}$ and $P=\alpha p_j+\beta p_{j+1}$ with $\alpha,\beta\in K[z]$, so that $Qu-P=\alpha\eta_j+\beta\eta_{j+1}$.
+If $\beta=0$, then $\alpha\ne0$ and $|Qu-P|=|\alpha\eta_j|\ge|\eta_j|=3^{-s_{j+1}}$. If $\beta\ne0$, then $|\beta q_{j+1}|\ge3^{s_{j+1}}>|Q|$, so $|\alpha q_j|=|\beta q_{j+1}|$; hence
+$|\alpha\eta_j|=|\beta|3^{s_{j+1}-s_j}3^{-s_{j+1}}=|\beta|3^{-s_j}>|\beta\eta_{j+1}|$, and $|Qu-P|=|\beta|3^{-s_j}\ge3^{-s_{j+1}}$.
+\end{proof}
+
+\begin{Lemma}\label{lem:hank3}
+Let $F\in K[[x]]$ with $u=\hat F\notin K(z)$. Then $H_n(F)\ne0$ if and only if $n$ is one of the~$s_j$.
+\end{Lemma}
+
+This is \cite[Thm.~2.1]{p94} (the $s_j$ are the indices of the H-fraction); we include the short proof in the language used below.
+
+\begin{proof}
+For $n=0$ we have $H_0(F)=1$ and $s_0=0$. Let $n\ge1$. Then $H_n(F)=0$ if and only if some nonzero $Q$ with $\deg Q<n$ satisfies $L_F(z^iQ)=0$ for $0\le i<n$, that is, the coefficients of $z^{-1},\dots,z^{-n}$ in $Qu$ vanish, that
+is, $|Qu-\lfloor Qu\rfloor|\le3^{-n-1}$. Let $j$ be such that $s_j<n\le s_{j+1}$. If $n=s_{j+1}$, there is no such $Q$ by Lemma~\ref{lem:best}. If $n<s_{j+1}$, then $Q=q_j$ works,
+by~\eqref{eq:err}, since $\lfloor q_ju\rfloor=p_j$.
+\end{proof}
+
+\subsection{The series modulo 3}
+
+\begin{Lemma}\label{lem:sqrt}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$. In $\F_3[[x]]$ we have $\bar\rho\,\bar G^{\,2}=1$. If $\bar\rho$ is not a square in $\F_3[x]$, then for $\sigma\in\{0,1,-1\}$ the series $u_\sigma$
+of~\eqref{eq:u} is a quadratic irrationality over $K(z)$ with $|u_\sigma|<1$, and its continued fraction is ultimately periodic. Moreover $d_1=1$ if $\sigma=0$, $d_1=2$ if
+$\sigma=-1$, and $d_1=1$ if $\sigma=1$ and $3\nmid c_1$.
+\end{Lemma}
+
+\begin{proof}
+In characteristic~$3$, $\bar G(x^3)=\bar G(x)^3$, so~\eqref{eq:G} gives $\bar G=\bar\rho\,\bar G^3$; since $\bar G(0)=1$, $\bar G$ is invertible and $\bar\rho\bar G^2=1$. Now
+$u_0=z^{-1}\bar G(z^{-1})$, $u_1=zu_0-1$ and $u_{-1}=z^{-1}u_0$, and $u_0^2=z^{-2}/\bar\rho(z^{-1})$. If $u_\sigma$ were in $K(z)$, so would be $\bar G(z^{-1})$, and $\bar\rho$ would be the
+square of a rational function, hence of a polynomial (unique factorization). So $u_\sigma$ is quadratic over $K(z)$ and not rational, and its continued fraction is
+ultimately periodic \cite{Artin}: the complete quotients have the form $(P+\sqrt D)/Q$ with $P,Q\in K[z]$ of bounded degree (\cite{Artin}; see also \cite[Thm.~1.1]{p94}).
+Finally $|u_\sigma|=3^{-d_1}$, and the first coefficients of $\hat{\bar f}_\sigma$ are $\bar g_\sigma,\bar g_{\sigma+1},\ldots$, with $g_0=1$ and $g_1=c_1$.
+\end{proof}
+
+For a given~$\rho$ the period is \emph{found} by the computation: the program runs through the complete quotients $(P_j+\sqrt D)/Q_j$ until a pair $(P_j,Q_j)$ repeats,
+which proves the periodicity and gives all the partial quotients. Artin's theorem is only used to know in advance that this computation terminates.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:main}(i)}]
+Reduction modulo~$3$ commutes with determinants, so $H_n(f_\sigma)\bmod3=H_n(\bar f_\sigma)$, and $\hat{\bar f}_\sigma=u_\sigma\notin K(z)$ by Lemma~\ref{lem:sqrt}. Apply
+Lemma~\ref{lem:hank3}.
+\end{proof}
+
+%=====================================================================================================================
+\section{The determinants modulo 9 at a gap}\label{sec:gap}
+
+\begin{Lemma}[corank]\label{lem:corank}
+Let $A$ be a symmetric $n\times n$ matrix over $\Z_{(3)}$ whose reduction modulo~$3$ has rank $n-\kappa$. Then $3^\kappa\mid\det A$. If $\kappa=1$ and
+$w\in\Z_{(3)}^n$ reduces to a nonzero vector of the kernel of $\bar A$, then $3\mid w^{\mathsf T}Aw$, and $\nu_3(\det A)=1$ if and only if $w^{\mathsf T}Aw\not\equiv0\pmod9$.
+\end{Lemma}
+
+\begin{proof}
+There is $U\in GL_n(\Z_{(3)})$ whose last $\kappa$ columns reduce to a basis of $\ker\bar A$ (complete this basis to a basis of $\F_3^n$ and lift). The last $\kappa$
+columns of $A'=U^{\mathsf T}AU$ are $\equiv0\pmod3$, so $3^\kappa\mid\det A'=\det A\cdot(\det U)^2$. If $\kappa=1$, we may take $w$ as the last column of~$U$.
+Then $A'=\begin{pmatrix}B&c\\c^{\mathsf T}&\theta\end{pmatrix}$ with $\theta=w^{\mathsf T}Aw$ and $c\equiv0$, $\theta\equiv0\pmod 3$ (the last row is the transpose of the last
+column). The reduction of $A'$ has rank $n-1$, so $\bar B$ is invertible, and $\det A'=\det B\,(\theta-c^{\mathsf T}B^{-1}c)$ with $c^{\mathsf T}B^{-1}c\equiv0\pmod9$.
+Hence $\det A'\equiv\det B\cdot\theta\pmod9$ with $\det B$ a unit.
+\end{proof}
+
+\begin{Lemma}[a gap modulo $9$]\label{lem:gap}
+Let $F\in\Z[[x]]$ with $u=\hat{\bar F}\notin K(z)$, and let $a_j,p_j,q_j,s_j,d_j$ be the data of the continued fraction of~$u$. Let $j\ge0$ with $d=d_{j+1}\ge2$, let $Q\in\Z[z]$ with
+$\bar Q=q_j$ and $\deg Q\le s_j+d-2$, and put $\Lambda=L_F(Q^2)$. Then $3\mid\Lambda$, the class of $\Lambda$ modulo~$9$ does not depend on the choice of~$Q$, and, with
+$s=s_j$:
+\begin{enumerate}
+\item[(i)] $\nu_3(H_{s+r}(F))\ge\min(r,d-r)$ for $1\le r\le d-1$;
+\item[(ii)] for $r=1$ and for $r=d-1$: $\nu_3(H_{s+r}(F))=1$ if and only if $\Lambda\not\equiv0\pmod9$.
+\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+\emph{The class of $\Lambda$.} Modulo~$3$, $\Lambda\equiv\Res(q_j^2u)=\Res(q_jp_j)+\Res(q_j\eta_j)=0$, since $q_jp_j$ is a polynomial and $\deg(q_j\eta_j)=s_j-s_{j+1}=-d\le-2$.
+If $Q'=Q+3T$ with $\deg T\le s+d-2$, then $L_F(Q'^2)-L_F(Q^2)=6L_F(QT)+9L_F(T^2)$, and $L_F(QT)\equiv\Res(\bar Tq_ju)=\Res(\bar Tp_j)+\Res(\bar T\eta_j)=0\pmod3$, as
+$\deg(\bar T\eta_j)\le s+d-2-s_{j+1}=-2$.
+
+\emph{A basis.} Let $n=s+r$ with $1\le r\le d-1$. For $k<j$ let $Q_k\in\Z[z]$ be a lift of $q_k$ of degree $s_k$, and choose $Q$ of degree~$s$ (by the first part, this does not
+change $\Lambda$ modulo~$9$). The polynomials
+$$
+z^aQ_k\quad(0\le k<j,\ 0\le a<d_{k+1}),\qquad z^aQ\quad(0\le a<r)
+$$
+have the degrees $0,1,\dots,n-1$, each once (as $s_{k+1}=s_k+d_{k+1}$), and their leading coefficients are units of~$\Z_{(3)}$. So the matrix $A=\bigl(L_F(gh)\bigr)_{g,h}$
+indexed by them is $S\bigl(L_F(z^{i+l})\bigr)_{i,l}S^{\mathsf T}$, where $S$ is triangular and its diagonal entries are units, and $\det A=\epsilon H_n(F)$ with $\epsilon$ a unit.
+
+\emph{The reduction of $A$.} By~\eqref{eq:pair}, $\bar A$ has the entries $\Res(\bar g\bar hu)$. Let $k<k'\le j$, $a<d_{k+1}$, and $b<d_{k'+1}$ (or $b<r$ if $k'=j$). Then
+$\Res(z^{a+b}q_kq_{k'}u)=\Res(z^{a+b}q_kp_{k'})+\Res(z^{a+b}q_k\eta_{k'})=\Res(z^{a+b}q_k\eta_{k'})$, and
+$$
+\deg(z^{a+b}q_k\eta_{k'})\le(d_{k+1}-1)+(d_{k'+1}-1)+s_k-s_{k'+1}=s_{k+1}-s_{k'}-2\le-2,
+$$
+so this entry is~$0$. For $k=k'$ the entry is $\Res(z^{a+b}\omega_k)$ with $\omega_k=q_k\eta_k$, $\deg\omega_k=-d_{k+1}$: it is $0$ for $a+b\le d_{k+1}-2$ and nonzero for
+$a+b=d_{k+1}-1$. So $\bar A$ is block diagonal. The block of $k<j$ is a $d_{k+1}\times d_{k+1}$ Hankel matrix which is zero above the antidiagonal and nonzero on it,
+hence invertible. The block of $Q$ is the $r\times r$ Hankel matrix $(h_{a+b})$ with $h_m=0$ for $m\le d-2$ and $h_{d-1}\ne0$; since $r\le d-1$, its row~$a$ is zero
+for $a<d-r$, and for $a\ge d-r$ the first nonzero entry of row~$a$ is in column $d-1-a$, so these rows are independent. Its corank is $\min(r,d-r)$, and so is the
+corank of~$\bar A$; Lemma~\ref{lem:corank} gives~(i).
+
+\emph{Corank one.} For $r\in\{1,d-1\}$ the corank is~$1$, and the vector $w$ of the basis element $Q$ itself ($a=0$) lies in the kernel of~$\bar A$: for $r=1$ the block
+of~$Q$ is $(h_0)=(0)$, and for $r=d-1$ its row $a=0$ is zero, hence so is its column. Lemma~\ref{lem:corank} with this $w$ gives~(ii), since $w^{\mathsf T}Aw=L_F(Q^2)=\Lambda$.
+\end{proof}
+
+For $d=2$ the gap after $s_j$ is the single integer $s_j+1$; for $d=3$ it is $\{s_j+1,s_j+2\}$, and both are decided by the same~$\Lambda$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:main}(ii), (iii)}]
+(ii) is Lemma~\ref{lem:gap} for $F=f_\sigma$, since $L_{f_\sigma}(Q^2)=L(z^\sigma Q^2)$ is~\eqref{eq:Lambda}.
+
+(iii) By~(i), $\nu_3(H_n)=0$ at the $s_j$. A gap $n\ge s_1$ satisfies $s_j<n<s_{j+1}$ with $j\ge1$. If $d_{j+1}\ge4$ for some $j\ge1$, then $s_j+2$ is a gap with
+$\nu_3(H_{s_j+2})\ge2$ by~(ii). If $\Lambda_j\equiv0\pmod9$ for some $j\ge1$ with $d_{j+1}\ge2$, then $\nu_3(H_{s_j+1})\ge2$. Conversely, if all $d_{j+1}\le3$ $(j\ge1)$, every
+gap $n\ge s_1$ is $s_j+1$ or $s_j+d_{j+1}-1$ for some $j\ge1$, and (ii) gives $\nu_3(H_n)=1$ when $\Lambda_j\not\equiv0\pmod9$. A finite valuation means $H_n\ne0$.
+\end{proof}
+
+%=====================================================================================================================
+\section{The automaton}\label{sec:auto}
+
+In this section $\rho$, $\sigma$ and $u=u_\sigma=[0;a_1,a_2,\dots]$ are as in Theorem~\ref{th:auto}: $a_{i+\ell}=a_i$ for every $i>j_0$, with $j_0\ge1$. We use the convergents
+$q_j$, the degrees $s_j$, $d_j$, and the integers $\Lambda_j$ of Theorem~\ref{th:main}(ii).
+
+\subsection{The convergents in a period}
+Let
+$$
+M=\prod_{i=j_0+1}^{j_0+\ell}\begin{pmatrix}a_i&1\\1&0\end{pmatrix}\in K[z]^{2\times2},\qquad\tau=\tr M,\qquad\Delta=\det M=(-1)^\ell,\qquad\lambda=s_{j_0+\ell}-s_{j_0}.
+$$
+The $(1,1)$ entry of $M$ has degree $\lambda$ and the others have smaller degree, so $\deg\tau=\lambda\ge1$. In
+particular $M$ is not a scalar matrix. Define $\alpha_k,\beta_k\in K[z]$ by $\alpha_0=0$, $\beta_0=1$, $\alpha_{k+1}=\tau\alpha_k+\beta_k$, $\beta_{k+1}=-\Delta\alpha_k$. Since
+$M^2=\tau M-\Delta I$ (Cayley--Hamilton), induction on~$k$ gives
+\begin{equation}\label{eq:Mk}
+M^k=\alpha_kM+\beta_kI\qquad(k\ge0).
+\end{equation}
+Also $\deg\alpha_k=(k-1)\lambda$ for $k\ge1$, $\deg\beta_k=(k-2)\lambda$ for $k\ge2$, and $\beta_1=0$.
+
+\begin{Lemma}\label{lem:pell}
+For $j_0\le c<j_0+\ell$ and $k\ge0$, $q_{c+\ell k}=\alpha_k\,q_{c+\ell}+\beta_k\,q_c$ and $s_{c+\ell k}=s_c+k\lambda$.
+\end{Lemma}
+
+\begin{proof}
+As $(q_j,q_{j-1})=(q_{j-1},q_{j-2})\left(\begin{smallmatrix}a_j&1\\1&0\end{smallmatrix}\right)$, we have $(q_{c+\ell k},q_{c+\ell k-1})=(q_c,q_{c-1})\,(M^{(c)})^k$ with
+$M^{(c)}=\prod_{i=c+1}^{c+\ell}\left(\begin{smallmatrix}a_i&1\\1&0\end{smallmatrix}\right)$, by periodicity. Write $M=XY$ with $X=\prod_{i=j_0+1}^{c}$ and $Y=\prod_{i=c+1}^{j_0+\ell}$ (products of the
+same factors); by periodicity $M^{(c)}=YX=X^{-1}MX$, so $(M^{(c)})^k=\alpha_kM^{(c)}+\beta_kI$ by~\eqref{eq:Mk}. Taking the first coordinate,
+$q_{c+\ell k}=\alpha_kq_{c+\ell}+\beta_kq_c$. The sum of the degrees $d_i$ over a period is~$\lambda$.
+\end{proof}
+
+\subsection{Frobenius}
+In characteristic~$3$, $(\alpha M+\beta I)^3=\alpha^3M^3+\beta^3I$ since $M$ and $I$ commute, and $\alpha^3=\alpha(z^3)$ for $\alpha\in K[z]$. Hence
+$M^{3k+e}=(\alpha_k(z^3)M^3+\beta_k(z^3)I)M^e=\alpha_k(z^3)M^{3+e}+\beta_k(z^3)M^e$, and as $M$ is not scalar,
+\begin{equation}\label{eq:frob}
+\alpha_{3k+e}=\alpha_k(z^3)\,\alpha_{3+e}+\beta_k(z^3)\,\alpha_e,\qquad\beta_{3k+e}=\alpha_k(z^3)\,\beta_{3+e}+\beta_k(z^3)\,\beta_e\qquad(k\ge0,\ e\in\{0,1,2\}).
+\end{equation}
+For a polynomial $\gamma\in K[z]$ let $\hat\gamma\in\Z[z]$ be its lift with coefficients in $\{-1,0,1\}$; it has the same degree. Define $A_k,B_k\in\Z[z]$ by $A_0=0$, $B_0=1$ and
+\begin{equation}\label{eq:rec}
+A_{3k+e}=A_k(z^3)\,\hat\alpha_{3+e}+B_k(z^3)\,\hat\alpha_e,\qquad B_{3k+e}=A_k(z^3)\,\hat\beta_{3+e}+B_k(z^3)\,\hat\beta_e\qquad(k\ge0,\ e\in\{0,1,2\}).
+\end{equation}
+For $k=0$ this is consistent ($A_0=\hat\alpha_0=0$, $B_0=\hat\beta_0=1$), and it defines $A_k,B_k$ for every $k$ by induction, since $3k+e>k$ when $3k+e\ge1$.
+
+\begin{Lemma}\label{lem:lifts}
+For every $k\ge0$, $A_k$ and $B_k$ reduce to $\alpha_k$ and $\beta_k$ modulo~$3$, and $\deg A_k=\deg\alpha_k$, $\deg B_k=\deg\beta_k$, with leading coefficients~$\pm1$.
+Consequently, for every gap class~$c$, with $\hat Q_c=\widehat{q_c}$ and $\hat Q_{c+\ell}=\widehat{q_{c+\ell}}$, the polynomial $A_k\hat Q_{c+\ell}+B_k\hat Q_c$ is a lift of
+$q_{c+\ell k}$ of degree $s_{c+\ell k}$, and
+\begin{equation}\label{eq:LamAB}
+\Lambda_{c+\ell k}\equiv L\bigl(z^\sigma(A_k\hat Q_{c+\ell}+B_k\hat Q_c)^2\bigr)\pmod9\qquad(k\ge0).
+\end{equation}
+\end{Lemma}
+
+\begin{proof}
+The reduction follows from~\eqref{eq:frob} by induction. For $k\in\{1,2\}$, $A_k=\hat\alpha_k$ and $B_k=\hat\beta_k$. Let $k=3k'+e$ with $k'\ge1$. In~\eqref{eq:rec} the first
+term of $A_k$ has degree $3(k'-1)\lambda+(2+e)\lambda=(k-1)\lambda$, and the second has smaller degree (it is $0$ if $k'=1$, as $B_1=0$, and has degree at most
+$3(k'-2)\lambda+\lambda$ otherwise); similarly the first term of $B_k$ has degree $3(k'-1)\lambda+(1+e)\lambda=(k-2)\lambda$, and the second at most $3(k'-2)\lambda$.
+So no cancellation occurs, and the leading coefficients are products of leading coefficients $\pm1$. By Lemma~\ref{lem:pell}, $A_k\hat Q_{c+\ell}+B_k\hat Q_c$ reduces
+to $q_{c+\ell k}$; for $k\ge1$ the first term has degree $(k-1)\lambda+s_{c+\ell}=s_{c+\ell k}$ and the second a smaller one, and for $k=0$ the polynomial is $\hat Q_c$.
+Finally $d_{c+\ell k+1}=d_{c+1}$, and~\eqref{eq:LamAB} is Theorem~\ref{th:main}(ii) with this lift.
+\end{proof}
+
+\subsection{The functional equation}
+Let $U_3$ be the operator $\sum_tP_tz^t\mapsto\sum_tP_{3t}z^t$ on Laurent polynomials, and put
+\begin{equation}\label{eq:cartier}
+C(P)=U_3\bigl(P(z)\,\rho(z^{-1})\bigr)=\sum_t\Bigl(\sum_{i\ge0}c_iP_{3t+i}\Bigr)z^t\qquad(P\in\Z[z,z^{-1}]),
+\end{equation}
+with $c_0=1$ and $c_i=0$ for $i>r$.
+
+\begin{Lemma}[transfer]\label{lem:transfer}
+For all Laurent polynomials $P,S\in\Z[z,z^{-1}]$, $L\bigl(P(z)\,S(z^3)\bigr)=L\bigl(C(P)\,S\bigr)$.
+\end{Lemma}
+
+\begin{proof}
+By~\eqref{eq:G}, $g_m=\sum_{i\equiv m\ (3)}c_i\,g_{(m-i)/3}$ for every $m\in\Z$, with $g_m=0$ for $m<0$ (for $m<0$ both sides vanish). Hence
+\begin{align*}
+L(P(z)S(z^3))&=\sum_{a,k}P_aS_k\,g_{a+3k}=\sum_{a,k}P_aS_k\sum_{i\equiv a\ (3)}c_i\,g_{k+(a-i)/3}\\
+&=\sum_{k,t}S_k\Bigl(\sum_{a-i=3t}P_ac_i\Bigr)g_{k+t}=L(C(P)S).\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{The automaton}
+Let $t_-\le t_+$ be integers such that
+\begin{equation}\label{eq:window}
+\begin{gathered}
+t_-\le\min(\sigma,-r/2),\qquad t_+\ge\sigma+2s_{c+\ell}\ \text{ for every gap class }c,\\
+2t_+\ge\deg Y\ \text{ for the polynomials }Y\text{ of~\eqref{eq:nine} below }(e=0,1,2)
+\end{gathered}
+\end{equation}
+(for instance $t_-=\min(\sigma,-\lceil r/2\rceil)$ and $t_+=\max(\sigma+2s_{j_0+2\ell-1},4\lambda)$, as $\deg Y\le2\deg\alpha_5=8\lambda$), let $W=\{t\in\Z:t_-\le t\le t_+\}$, $N=3|W|$, and
+$$
+V_k=\Bigl(L(z^tA_k^2),\ L(z^tA_kB_k),\ L(z^tB_k^2)\Bigr)_{t\in W}\bmod9\ \in(\Z/9\Z)^N\qquad(k\ge0).
+$$
+So $V_0=(0,0,(g_t)_{t\in W})\bmod 9$. For a gap class $c$ write $\hat Q_{c+\ell}^2=\sum_t X_{1,t}z^t$, $2\hat Q_{c+\ell}\hat Q_c=\sum_tX_{2,t}z^t$, $\hat Q_c^2=\sum_tX_{3,t}z^t$, and
+let
+$$
+\varphi_c(V_k)=\sum_t\bigl(X_{1,t}\,L(z^{t+\sigma}A_k^2)+X_{2,t}\,L(z^{t+\sigma}A_kB_k)+X_{3,t}\,L(z^{t+\sigma}B_k^2)\bigr)\bmod9 ;
+$$
+since $\deg\hat Q_{c+\ell}^2=2s_{c+\ell}$, the exponents $t+\sigma$ lie in~$W$ by~\eqref{eq:window}, so $\varphi_c$ is a linear form in the coordinates of~$V_k$.
+
+\begin{Proposition}\label{prop:auto}
+There are matrices $M_0,M_1,M_2$ over $\Z/9\Z$, which depend only on $\rho$ modulo~$9$, on $M$ and on~$W$, such that $V_{3k+e}=M_eV_k$ for all $k\ge0$ and
+$e\in\{0,1,2\}$. For every gap class~$c$ and every $k\ge0$, $\Lambda_{c+\ell k}\equiv\varphi_c(V_k)\pmod9$.
+\end{Proposition}
+
+\begin{proof}
+The second statement is~\eqref{eq:LamAB}, expanded. For the first, fix $e$ and write $\hat\alpha'=\hat\alpha_{3+e}$, $\hat\beta'=\hat\beta_{3+e}$, $\hat\alpha=\hat\alpha_e$
+and $\hat\beta=\hat\beta_e$. By~\eqref{eq:rec},
+\begin{align}
+A_{3k+e}^2&=A_k^2(z^3)\,\hat\alpha'^2+(A_kB_k)(z^3)\,2\hat\alpha'\hat\alpha+B_k^2(z^3)\,\hat\alpha^2,\notag\\
+A_{3k+e}B_{3k+e}&=A_k^2(z^3)\,\hat\alpha'\hat\beta'+(A_kB_k)(z^3)\,(\hat\alpha'\hat\beta+\hat\alpha\hat\beta')+B_k^2(z^3)\,\hat\alpha\hat\beta,\label{eq:nine}\\
+B_{3k+e}^2&=A_k^2(z^3)\,\hat\beta'^2+(A_kB_k)(z^3)\,2\hat\beta'\hat\beta+B_k^2(z^3)\,\hat\beta^2 .\notag
+\end{align}
+Multiply by $z^t$, $t\in W$, and apply $L$. By Lemma~\ref{lem:transfer}, $L\bigl(S(z^3)\,z^tY\bigr)=L\bigl(C(z^tY)\,S\bigr)$ for each of the nine polynomials $Y$ above
+and each $S\in\{A_k^2,A_kB_k,B_k^2\}$ (for $e=0,1,2$ these are the products $Y$ of~\eqref{eq:window}). By~\eqref{eq:cartier}
+the exponents of $C(z^tY)$ lie between $(t_--r)/3\ge t_-$ (as $t_-\le-r/2$) and $(t_++\deg Y)/3\le t_+$ (as $\deg Y\le2t_+$). So $L(C(z^tY)S)$ is a linear combination, with integer
+coefficients independent of~$k$, of the coordinates of~$V_k$, and every coordinate of $V_{3k+e}$ is such a combination.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:auto}}]
+By Proposition~\ref{prop:auto} and induction on the number of digits,
+$$
+V_k=M_{e_0}M_{e_1}\cdots M_{e_m}V_0\quad\text{for }k=\sum_ie_i3^i,\qquad\text{and}\qquad\Lambda_{c+\ell k}\equiv\varphi_c(V_k)\pmod 9.
+$$
+So $k\mapsto\Lambda_{c+\ell k}\bmod 9$ is computed by a finite automaton, whose states are vectors of $(\Z/9\Z)^N$, which reads
+the digits of~$k$ from the most significant one: the sequence is $3$-automatic \cite{AS03}. For $k\ge1$ the leading digit $e_m$ is $1$ or~$2$, so $\{V_k:k\ge1\}$ is the orbit of $\{M_1V_0,M_2V_0\}$, a subset of the finite
+set $(\Z/9\Z)^N$. Every $j\ge j_0+\ell$ is $c+\ell k$ with $j_0\le c<j_0+\ell$ and $k\ge1$, and $d_{j+1}=d_{c+1}$. So the condition of Theorem~\ref{th:main}(iii) splits into the
+$d_j$ and $\Lambda_j$ with $j<j_0+\ell$, computed directly, and the values of the $\varphi_c$ on the orbit. Finally, the continued fraction depends only on~$\bar\rho$, and if
+$\rho\equiv\rho'\pmod9$ then $\rho(x^{3^k})\equiv\rho'(x^{3^k})$ for every~$k$, so $G\equiv G'\pmod9$ and the $\Lambda_j$ agree modulo~$9$.
+\end{proof}
+
+\begin{Remark}[the computation]\label{rem:reduce}
+The vectors $V_k$ are long, but only the values $\varphi_c(V_k)$ matter. Let $O\subset(\Z/9\Z)^N$ (row vectors) be the submodule generated by the forms
+$\varphi_cM_{e_1}\cdots M_{e_m}$, $m\ge0$; it is stable under right multiplication by the~$M_e$. If $h_1,\dots,h_{N'}$ generate~$O$, write $h_iM_e=\sum_lT_e[i,l]h_l$ and
+$\varphi_c=\sum_iF_c[i]h_i$. Then $y_k=(h_i\cdot V_k)_{1\le i\le N'}$ satisfies $y_{3k+e}=T_ey_k$ and $\varphi_c(V_k)=F_c\cdot y_k$, since
+$h_i\cdot V_{3k+e}=(h_iM_e)\cdot V_k$. So the orbit of the $y_k$ gives the same values of the~$\varphi_c$, and in practice it is much smaller. The program computes~$O$ by a Howell
+normal form over $\Z/9\Z$, and checks each identity $h_iM_e=\sum_lT_e[i,l]h_l$ and $\varphi_c=\sum_iF_c[i]h_i$ exactly. In the examples of
+Section~\ref{sec:examples} the orbit of the $y_k$ $(k\ge1)$ has at most five elements.
+\end{Remark}
+
+\begin{Remark}[reading the digits from the right]\label{rem:dual}
+Transposing Proposition~\ref{prop:auto} gives an automaton which reads the digits of~$k$ from the least significant one. For a triple $X=(X_1,X_2,X_3)$ of Laurent polynomials
+let $\Phi_e(X)=\bigl(C(P_1),C(P_2),C(P_3)\bigr)$ with $P_1=\hat\alpha'^2X_1+\hat\alpha'\hat\beta'X_2+\hat\beta'^2X_3$,
+$P_2=2\hat\alpha'\hat\alpha X_1+(\hat\alpha'\hat\beta+\hat\alpha\hat\beta')X_2+2\hat\beta'\hat\beta X_3$, $P_3=\hat\alpha^2X_1+\hat\alpha\hat\beta X_2+\hat\beta^2X_3$. Then the proof of
+Proposition~\ref{prop:auto} shows
+$$
+\Lambda_{c+\ell k}\equiv L\Bigl(\bigl(\Phi_{e_m}\circ\cdots\circ\Phi_{e_0}(X^{(c)})\bigr)_3\Bigr)\pmod9,\qquad X^{(c)}=z^\sigma\bigl(\hat Q_{c+\ell}^2,\,2\hat Q_{c+\ell}\hat Q_c,\,\hat Q_c^2\bigr),
+$$
+without any window. In this form $\sigma$ enters only through the continued fraction of~$u_\sigma$ and the factor $z^\sigma$ of the initial triple.
+\end{Remark}
+
+%=====================================================================================================================
+\section{Examples}\label{sec:examples}
+
+\subsection{Two classes without gaps}\label{sec:nogap}
+When every partial quotient has degree~$1$, Theorem~\ref{th:main}(i) says that every $H_n(f_\sigma)$ is prime to~$3$, and the residues $H_n(f_\sigma)\bmod 3$ are given by the
+$J$-fraction of $\bar f_\sigma$. Over a field, coefficients $\mu_j$ and $v_j\ne0$ define series $F_j$ by
+\begin{equation}\label{eq:tails}
+F_j=\frac{v_j}{1+\mu_{j+1}x-x^2F_{j+1}}\qquad(j\ge0),
+\end{equation}
+and $H_n(F_0)=\prod_{j=0}^{n-1}v_j^{\,n-j}$ (Heilermann; see \cite[\S2]{p94}). The next two examples are from \cite{HanMahler}; their $J$-fractions over~$\F_3$ are proved by hand.
+
+\begin{Proposition}\label{prop:P1}
+Let $\rho\equiv1+x^2\pmod3$. Then $H_n(G)\equiv(-1)^{(n-1)(n-2)/2}\pmod3$ for every $n\ge1$.
+\end{Proposition}
+
+\begin{proof}
+Let $T\in\F_3[[x]]$ be defined by $T=1/(1+x^2T)$. Then $x^2T^2=1-T$, so in characteristic~$3$
+$$
+(1-x^2T)^2=1-2x^2T+x^2(1-T)=1+x^2-3x^2T=1+x^2=\bar\rho .
+$$
+So $Y=1/(1-x^2T)$ satisfies $\bar\rho Y^2=1=\bar\rho\bar G^2$; the solutions of $Y^2=1/\bar\rho$ are $\pm\bar G$, and both $Y$ and $\bar G$ have constant term~$1$, so $Y=\bar G$.
+In the form~\eqref{eq:tails}: $F_0=\bar G$ with $v_0=1$, $\mu_1=0$, $F_1=T=1/(1-x^2(-T))$, so $v_1=1$, $\mu_2=0$, $F_2=-T=-1/(1-x^2(-T))$, and then $v_j=-1$, $\mu_{j+1}=0$,
+$F_{j+1}=-T$ for every $j\ge2$. Hence $H_n(\bar G)=\prod_{j=2}^{n-1}(-1)^{n-j}=(-1)^{(n-1)(n-2)/2}$.
+\end{proof}
+
+\begin{Proposition}\label{prop:P2}
+Let $\rho\equiv1+x^2+x^3\pmod3$. Then $H_n(G)\equiv(-1)^{\lfloor(n-1)/3\rfloor}\pmod3$ for every $n\ge1$.
+\end{Proposition}
+
+\begin{proof}
+Let $(F_j)$ be the series of the $J$-fraction~\eqref{eq:tails} over $\F_3$ with $v_0=v_1=1$, $\mu_1=0$, $\mu_2=-1$, and, for $j\ge2$,
+$$
+(v_j,\mu_{j+1})=(1,-1),\ (-1,0),\ (-1,-1)\qquad\text{for }j\equiv2,\,0,\,1\pmod 3 ,
+$$
+so that $F_5=F_2$. Put $W=x^2F_2$. Then $F_4=-1/(1-x-W)$, and, as $1-x+x^2=(1+x)^2$ in characteristic~$3$,
+$$
+F_3=\frac{-1}{1-x^2F_4}=-\frac{1-x-W}{(1+x)^2-W},\qquad F_2=\frac{1}{1-x-x^2F_3}.
+$$
+Clearing the denominators in $W(1-x-x^2F_3)=x^2$ gives $-(1+x)^2W^2+(1+x)(1+x^2)W-x^2(1+x)^2=0$, since $(1-x)\bigl((1+x)^2+x^2\bigr)+x^2=(1+x)(1+x^2)$; that is,
+\begin{equation}\label{eq:P2quad}
+(1+x)W^2-(1+x^2)W+x^2(1+x)=0 .
+\end{equation}
+Next $F_1=1/(1-x-W)$ and $F_0=1/(1-x^2F_1)=a/(a+x^2)$ with $a=W+x-1$. In characteristic~$3$,
+$(a+x^2)^2-\bar\rho\,a^2=2ax^2+x^4-x^2(1+x)a^2=-x^2\bigl((1+x)a^2+a-x^2\bigr)$, and expanding $(1+x)a^2+a-x^2$ in powers of~$W$ gives exactly the left-hand side
+of~\eqref{eq:P2quad}. So $\bar\rho F_0^2=1$, and $F_0=\bar G$ as in the previous proof. The $v_j$ are $1,1,1,-1,-1,1,-1,-1,1,\dots$, so $P_m=\prod_{j\le m}v_j$ equals $-1$ exactly when
+$m\ge3$ and $3\mid m$, and $H_n(\bar G)=\prod_{m=0}^{n-1}P_m=(-1)^{\lfloor(n-1)/3\rfloor}$.
+\end{proof}
+
+For $\rho=1+x^2$ the determinants $H_1,\dots,H_8$ are $1,1,-1,-1,-2,4,-4,2$, and for $\rho=1+x^2+x^3$ they are $1,1,-2,-1,-1,14,-17,22$. For $\deg\rho\le2$ the
+nonvanishing in the class of Proposition~\ref{prop:P1} is contained in~\cite{BE22}; both classes contain polynomials of arbitrarily large degree.
+
+\subsection{Proof of Corollary~\ref{cor:ex1}}
+Let $\rho=1+x^2+x^3$ and $f=xG$ ($\sigma=-1$). Then $\bar\rho(z^{-1})=z^{-3}(z^3+z+1)$, and by Lemma~\ref{lem:sqrt}
+$$
+u^2=\frac{z^{-4}}{\bar\rho(z^{-1})}=\frac1{z^4+z^2+z},\qquad\text{so}\qquad \frac1u=\sqrt D,\quad D=z^4+z^2+z,
+$$
+where $\sqrt D=z^2-1-z^{-1}+z^{-2}+\cdots$ is the square root with leading coefficient~$1$ (it is $z^2(1+y)^{1/2}$ with $y=z^{-2}+z^{-3}$, and $(1+y)^{1/2}=1-y+y^2-\cdots$
+in characteristic~$3$). The complete quotients are $\zeta_j=(P_j+\sqrt D)/Q_j$ with $Q_j\mid D-P_j^2$, $a_j=\lfloor\zeta_j\rfloor$, $P_{j+1}=a_jQ_j-P_j$ and
+$Q_{j+1}=(D-P_{j+1}^2)/Q_j$:
+$$
+\begin{array}{c|cccc}
+j&1&2&3&4\\ \hline
+P_j&0&z^2-1&z^2-1&z^2-1\\
+Q_j&1&z-1&1&z-1\\
+a_j&z^2-1&-(z+1)&-(z^2-1)&-(z+1)
+\end{array}
+$$
+For instance $D-(z^2-1)^2=3z^2+z-1=z-1$, and $\zeta_2=(z^2-1+\sqrt D)/(z-1)=(-z^2+1-z^{-1}+\cdots)/(z-1)$ has polynomial part $-(z+1)$. As $(P_4,Q_4)=(P_2,Q_2)$, the
+partial quotients are $a_1=z^2-1$ and then $a_{2i}=-(z+1)$, $a_{2i+1}=-(z^2-1)$ for $i\ge1$. Hence $s_0=0$, $s_{2i}=3i$, $s_{2i+1}=3i+2$, and the gaps are $1$ and the
+$n=3i+1$, $i\ge1$: in Theorem~\ref{th:auto}, $j_0=1$, $\ell=2$, $\lambda=3$, and the only gap class is $c=2$. The period matrix has
+$\tau=a_2a_3+2=z^3+z^2-z+1$ and $\Delta=1$.
+
+By Theorem~\ref{th:main}(i), $3\nmid H_n(xG)$ for $n\not\equiv1\pmod 3$, $n\ge2$. For the first gap after~$s_1$, $n=4$, we have $q_2=a_2a_1+1=-z^3-z^2+z-1$; with the lift
+$Q=-(z^3+z^2-z+1)$,
+$$
+Q^2=z^6+2z^5-z^4+3z^2-2z+1,\qquad \Lambda_2=L(z^{-1}Q^2)=-2g_0+3g_1-g_3+2g_4+g_5=-3,
+$$
+as $g_0,\dots,g_5=1,0,1,1,0,0$. So $\Lambda_2\equiv6\pmod 9$ and $\nu_3(H_4(xG))=1$; indeed $H_1,\dots,H_8=0,-1,-1,3,-2,-11,-15,-1$.
+
+The program \texttt{m4certificate.sage} computes the automaton of Theorem~\ref{th:auto}, reduced as in Remark~\ref{rem:reduce}: the module~$O$ has $15$ generators, and
+$y_k$ takes only two values. The program then runs through the finitely many reachable pairs (value of~$y_k$, state of the automaton below), and checks that
+$\Lambda_{2+2k}\bmod9$ is the output of the automaton with two
+states $\mathsf a$ (initial) and $\mathsf b$, which reads the digits of~$k$ from the most significant one, with the transitions and outputs
+$$
+\mathsf x\xrightarrow{\ 0\ }\mathsf a,\qquad \mathsf x\xrightarrow{\ 1\ }\mathsf b,\qquad \mathsf x\xrightarrow{\ 2\ }\mathsf x\quad(\mathsf x\in\{\mathsf a,\mathsf b\}),
+\qquad\text{output}(\mathsf a)=6,\quad\text{output}(\mathsf b)=3 .
+$$
+So
+$\Lambda_{2+2k}\equiv6$ or $3\pmod 9$ according as the last digit different from~$2$ of~$k$ is $0$ (or does not exist) or~$1$. This digit (taken as $0$ if it does not exist)
+is one less than the last nonzero digit of $k+1$, which gives Corollary~\ref{cor:ex1}. Since every $\Lambda_j$ with $j\ge1$ and $d_{j+1}\ge2$ is a $\Lambda_{2+2k}$,
+Theorem~\ref{th:main}(iii) gives the law. \qed
+
+Replacing $\rho(x)$ by $\rho(-x)$ multiplies $H_n(xG)$ by $(-1)^n$ (end of Section~\ref{sec:tables}); so the same law holds for $\rho=1+x^2-x^3$.
+
+\subsection{Three more examples with gaps}
+
+\begin{Example}\label{ex:G}
+Let $\rho=1+x-2x^2+x^3+x^4-2x^5$ and $f=G$ $(\sigma=0)$. The continued fraction of $u_0$ has $d_1=1$, and then a period of four partial quotients with the degrees
+$(2,1,2,1)$; so $s_{2i}=3i$, $s_{2i+1}=3i+1$ and the gaps are the $n\equiv2\pmod 3$. The gap classes are $c=1$ and $c=3$ ($j_0=1$, $\ell=4$, $\lambda=6$), and the reduced
+automaton has a single state: $\Lambda_{1+4k}\equiv6$ and $\Lambda_{3+4k}\equiv3\pmod9$ for every $k\ge0$ (\texttt{m4certificate.sage}). Hence
+$$
+\nu_3\bigl(H_n(G)\bigr)=[\,n\equiv2\pmod3\,]\qquad(n\ge1),
+$$
+and $H_n(G)\ne0$ for every $n\ge1$. The determinants $H_1,\dots,H_8$ are
+$$
+1,\ -3,\ -10,\ 50,\ 375=3\cdot5^3,\ -12200,\ -46360,\ 507927=3\cdot169309.
+$$
+By Theorem~\ref{th:tables}(i) below, no polynomial of degree at most~$4$ modulo~$9$ has this property (with gaps) for $f=G$; this $\rho$ is in the
+family~(C) of Theorem~\ref{th:tables}(iv).
+\end{Example}
+
+\begin{Example}\label{ex:Gm1}
+Let $\rho=1-3x-2x^2-2x^3$ and $f=(G-1)/x$ $(\sigma=1)$, so $\bar\rho=1+x^2+x^3$ and $3\mid c_1$. Here $d_1=2$ (the first gap is $\{1\}$, with $H_1=c_1=-3$), and then a period
+of $14$ partial quotients, with the degrees $(1,1,1,1,1,2,2)$ repeated twice ($j_0=1$, $\ell=14$, $\lambda=18$); the gaps $n\ge2$ are the $n\equiv1,8\pmod9$. The gap classes are
+$c=6,7,13,14$, the reduced automaton has one state, and $\Lambda_{c+14k}\equiv3,6,3,6\pmod 9$ respectively (\texttt{m4certificate.sage}). Hence
+$\nu_3(H_n((G-1)/x))=[\,n\equiv1,8\pmod 9\,]$ for every $n\ge1$, including the first gap $n=1$, and no $H_n((G-1)/x)$ vanishes. The determinants $H_1,\dots,H_{10}$ are $-3$, $11$, $614$, $18931$,
+$-73447$, $-5064455$, $261896272$, $10794732960$, $-7780588361800$, $-423109943876760$.
+\end{Example}
+
+In Corollary~\ref{cor:ex1} and in Examples~\ref{ex:G} and~\ref{ex:Gm1} every gap consists of one integer. In the last example the gaps consist of two integers, and both are decided by the same~$\Lambda_j$.
+
+\begin{Example}\label{ex:d3}
+Let $\rho=1-2x+x^2+x^3+3x^5$ and $f=(G-1)/x$ $(\sigma=1)$, so $\bar\rho=1+x+x^2+x^3$ and $3\nmid c_1$. The continued fraction of $u_1$ has $d_1=1$, and then a period
+of $14$ partial quotients with the degrees $(1,1,3,1,1,1,1,1,1,3,1,1,1,1)$ ($j_0=1$, $\ell=14$, $\lambda=18$); so the gaps are the pairs $\{n,n+1\}$ with $n\equiv4\pmod9$,
+and the gap classes are $c=3$ and $c=10$. Here $\Lambda_3\equiv6$, $\Lambda_{10}\equiv3\pmod 9$, and the reduced automaton has $5$ states, on which the values of the
+$\varphi_c$ are $3$ or~$6$ (\texttt{m4certificate.sage}). Hence
+$$
+\nu_3\bigl(H_n((G-1)/x)\bigr)=[\,n\equiv4,5\pmod9\,]\qquad(n\ge1),
+$$
+and no $H_n((G-1)/x)$ vanishes. For instance $H_4=300$, $H_5=-204$, $H_{13}=7669099869600$ and $H_{14}=-606961685417568$ have $\nu_3=1$. For $\rho=1+x+x^2+x^3$ itself
+(same class modulo~$3$), $\Lambda_3\equiv0\pmod9$, and in fact $H_4=H_5=0$.
+\end{Example}
+
+%=====================================================================================================================
+\section{Complete answers in small degree}\label{sec:tables}
+
+The law~\eqref{eq:law} depends only on $\rho$ modulo~$9$, so it can be decided for all the classes modulo~$9$ of bounded degree at once. The program \texttt{m4certificate.sage}
+does this for every class $\rho\bmod 9$ of degree at most~$D$ with $\bar\rho$ not a square; here is the result.
+
+\begin{Theorem}\label{th:tables}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$ and $\bar\rho$ not a square in $\F_3[x]$, and let $\varepsilon\in\{1,-1\}$.
+\begin{enumerate}
+\item[(i)] \emph{(The series $G$.)} Suppose $c_i\equiv0\pmod9$ for every $i\ge5$. If $\bar\rho$ is one of the twenty polynomials
+$$
+\begin{gathered}
+1+\varepsilon x,\qquad 1\pm x^2,\qquad 1+\varepsilon x-x^2,\qquad 1+x^2+\varepsilon x^3,\qquad 1+\varepsilon(x+x^3),\\
+1+\varepsilon x-x^2-\varepsilon x^3,\qquad 1-x^2+\varepsilon x^3\pm x^4,\qquad 1+\varepsilon x-x^2+\varepsilon x^3\pm x^4
+\end{gathered}
+$$
+of $\F_3[x]$, then $3\nmid H_n(G)$ for every $n\ge1$. Otherwise $\nu_3(H_n(G))\ge2$ for some $n\ge1$.
+\item[(ii)] \emph{(The series $(G-1)/x$.)} Suppose $c_i\equiv0\pmod9$ for every $i\ge4$. The law~\eqref{eq:law} holds if and only if either $\bar\rho=1+\varepsilon x$, and then
+$3\nmid H_n((G-1)/x)$ for every $n\ge1$; or $\bar\rho=1+x^2+\varepsilon x^3$ and
+$$
+c_1\equiv0\ \text{and}\ c_3\equiv1,4,5,8\pmod 9,\qquad\text{or}\qquad c_1\equiv3,6\ \text{and}\ c_3\equiv2,7\pmod9 .
+$$
+In the second case $s_1=2$, the gaps are $1$ and the $n\ge2$ with $n\equiv1,8\pmod9$, and $H_n((G-1)/x)\ne0$ for every $n\ge2$.
+\item[(iii)] \emph{(The series $xG$.)} Suppose $c_i\equiv0\pmod9$ for every $i\ge5$. Then every $d_j$, $j\ge2$, is at most~$3$, and the law
+$\nu_3(H_n(xG))=[\,n\text{ is a gap}\,]$ $(n\ge2)$ holds if and only if one of the following holds:
+\begin{enumerate}
+\item[(a)] $\bar\rho=1+x^2+\varepsilon x^3$ and $\varepsilon c_3+c_4\not\equiv7\pmod9$; the gaps are the $n\ge2$ with $n\equiv1\pmod3$;
+\item[(b)] $\bar\rho=1+x^2+\varepsilon x^3+x^4$ and $\varepsilon(c_1+c_3)\not\equiv1\pmod9$; the gaps are the $n\ge2$ with $n\equiv1\pmod6$;
+\item[(c)] $\bar\rho=1+\varepsilon x+x^2-\varepsilon x^3+x^4$ and $\varepsilon(c_1-c_3)-c_4\not\equiv7\pmod9$; the gaps are the $n\ge2$ with $n\equiv1\pmod3$.
+\end{enumerate}
+In these cases $H_n(xG)\ne0$ for every $n\ge2$.
+\item[(iv)] \emph{(The series $G$ in degree $5$.)} Suppose $c_i\equiv0\pmod9$ for every $i\ge6$, and that the continued fraction of $u_0$ has a partial quotient of degree at
+least~$2$. Then the law $\nu_3(H_n(G))=[\,n\text{ is a gap}\,]$ $(n\ge1)$ holds if and only if, for some $\varepsilon,\eta\in\{1,-1\}$, one of the following holds:
+\begin{enumerate}
+\item[(A)] $\bar\rho=1+\varepsilon x+x^2\pm x^3$, $c_5\equiv3\varepsilon$ and $\varepsilon c_1+c_2\equiv-1\pmod9$;
+\item[(B)] $\bar\rho=1+\eta x^2+\varepsilon x^3+x^4-\eta\varepsilon x^5$ and $c_1\equiv-3\varepsilon\pmod9$;
+\item[(C)] $\bar\rho=1+\varepsilon x+x^2+\varepsilon x^3+x^4+\varepsilon x^5$, $\varepsilon(c_1-c_3-c_5)+c_2-c_4\equiv-1$ and $\varepsilon c_1+c_2\not\equiv2\pmod9$;
+\item[(D)] $\bar\rho=1+\varepsilon x-x^2-\varepsilon x^3-x^4+\varepsilon x^5$, $\varepsilon(c_1-c_3)+c_4\equiv4$, $\varepsilon(c_3-c_5)\not\equiv4$ and $c_2-\varepsilon c_5\not\equiv7\pmod9$.
+\end{enumerate}
+In these cases $H_n(G)\ne0$ for every $n\ge1$. There are $612$ such classes modulo~$9$.
+\end{enumerate}
+\end{Theorem}
+
+\begin{proof}
+By Theorem~\ref{th:auto} everything depends only on $\rho$ modulo~$9$. The program lists the classes $\bar\rho$ of degree at most~$D$
+which are not squares ($D=4$, $3$, $4$, $5$ in (i), (ii), (iii), (iv)), and computes their continued fractions, with a repeated complete quotient as certificate. If there are gaps after~$s_1$ and
+$d_j\le3$ for every $j\ge2$, it considers each of the $3^D$ lifts of~$\bar\rho$ modulo~$9$. It first computes the $\Lambda_j$ with $1\le j<j_0+2\ell$ from the definition~\eqref{eq:Lambda}; if one of them is
+$0$ modulo~$9$, the law fails by Theorem~\ref{th:main}(iii). Otherwise it runs the automaton. Finally it checks that the classes with the law are exactly those of the statement. The results are as follows.
+
+
+(i) For $f=G$ there are $72$ classes~$\bar\rho$; the twenty listed ones have $d_j=1$ for every~$j$, and Theorem~\ref{th:main}(i) applies. The other $52$ have $d_j\le3$ for every~$j$
+and gaps, and for each of their $4212$ lifts the program finds a gap $j\ge1$ with $\Lambda_j\equiv0\pmod 9$; by Theorem~\ref{th:main}(ii), $\nu_3(H_{s_j+1}(G))\ge2$.
+(ii) For $f=(G-1)/x$ there are $24$ classes~$\bar\rho$ of degree at most~$3$; two of them have no gap, and the program finds the law exactly for the $24$ classes modulo~$9$ of the
+statement among the $594$ lifts of the other ones. (iii) For $f=xG$ there are $72$ classes~$\bar\rho$ of degree at most~$4$; all of them have $d_1=2$, gaps after~$s_1$, and
+$d_j\le3$ for every~$j$, and among their $5832$ lifts modulo~$9$ the program finds the law exactly for the $324$ classes described by (a), (b) and~(c).
+(iv) For $f=G$ and degree at most~$5$ there are $234$ classes~$\bar\rho$ which are not squares: $24$ have no gap, $78$ have a partial quotient of degree at least~$4$
+(then the law fails by Theorem~\ref{th:main}(iii)), and among the $32076$ lifts modulo~$9$ of the other $132$ the program finds the law exactly for the $612$ classes of
+(A)--(D).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:intro:families}}]
+(i) Here $\bar\rho=1+x^2+\varepsilon x^3$ with $\varepsilon\equiv c_3\pmod3$, and $c_4\equiv0\pmod9$, so Theorem~\ref{th:tables}(iii)(a) gives the condition
+$\varepsilon c_3\not\equiv7\pmod9$: among $1,4,7$ it excludes $c_3\equiv7$, and among $2,5,8$ it excludes $c_3\equiv2$. (ii) is the second case of
+Theorem~\ref{th:tables}(ii), and (iii) is Theorem~\ref{th:tables}(i).
+\end{proof}
+
+Theorem~\ref{th:tables}(iii) was obtained first in \cite{HanMahler}, with another implementation of the automaton; the program
+\texttt{m4certificate.sage} gives the same list of $324$ classes.
+
+The symmetry $\varepsilon\mapsto-\varepsilon$ in Theorem~\ref{th:tables} is $x\mapsto-x$: replacing $\rho(x)$ by $\rho(-x)$ replaces $G(x)$ by $G(-x)$, as $3^k$ is odd, and multiplies
+$H_n(G)$, $H_n((G-1)/x)$ and $H_n(xG)$ by $1$, $(-1)^n$ and $(-1)^n$ respectively.
+
+%=====================================================================================================================
+\section{What is not covered}\label{sec:final}
+
+\emph{Partial quotients of degree at least~$4$.} If $d_{j+1}\ge4$ for some $j\ge1$, then $\nu_3(H_{s_j+2}(f_\sigma))\ge2$ by Theorem~\ref{th:main}(ii), and the law~\eqref{eq:law} fails. Such partial
+quotients are frequent when $\deg\bar\rho$ is large: for $f=xG$ and $\deg\bar\rho=9$, $11384$ of the $13122$ classes~$\bar\rho$ which are not squares have one \cite{HanMahler}.
+Inside such a gap the reduction~$\bar A$ of the proof of Lemma~\ref{lem:gap} has corank at least~$2$, and the determinant modulo~$27$ is no longer a quadratic form in one vector.
+
+\emph{$\Lambda_j\equiv0\pmod9$.} Then $\nu_3(H_n(f_\sigma))\ge2$ at the ends of the gap. Since the sequence $(\Lambda_{c+\ell k}\bmod 9)_k$ is $3$-automatic, the set of the~$k$ with
+$\Lambda_{c+\ell k}\equiv0\pmod9$ is $3$-automatic too, and the automaton describes it. The exact valuation at these
+gaps needs the determinant modulo~$27$: in Lemma~\ref{lem:corank}, $\det A'=\det B\,(\theta-c^{\mathsf T}B^{-1}c)$, and modulo~$27$ the correction $c^{\mathsf T}B^{-1}c$ no longer
+vanishes. In the search of \cite{HanMahler} some polynomials have such gaps, and $\nu_3(H_n)\in\{0,1,2\}$ seems to be periodic in~$n$, of period $9$ or~$27$; this is only an observation.
+
+\emph{Other primes.} The method needs the prime~$p$ to be equal to the base, here~$3$: modulo another prime the series $G$ is in general not algebraic. In \cite{HanMahler} some laws
+``$p\nmid H_n$'' with $p\ne3$, observed at least for $12\le n\le300$, turned out to be false for larger~$n$; this is why we state only what the automaton proves.
+
+\emph{Other bases.} In base~$5$, with $p=5$, the reduction $\bar G=\bar\rho^{-1/4}$ is quadratic when $\bar\rho$ is a square in $\F_5[x]$ but not a fourth power, and the same construction, with
+$x\mapsto x^5$, gives an automaton modulo~$25$ \cite{HanMahler}.
+
+\section*{Use of AI}
+The questions studied in this paper were raised by the author.
+The AI assistant Claude (Anthropic) was used extensively, under the author's direction: to explore proof strategies, to find and to write
+first versions of the results and of their proofs, to write the programs, and to edit the text.
+
+\begin{thebibliography}{99}
+\bibitem{APWW} J.-P. Allouche, J. Peyri\`ere, Z.-X. Wen and Z.-Y. Wen,
+  \emph{Hankel determinants of the Thue--Morse sequence}, Ann. Inst. Fourier (Grenoble) \textbf{48} (1998), 1--27.
+\bibitem{AS92} J.-P. Allouche and J. Shallit, \emph{The ring of $k$-regular sequences}, Theoret. Comput. Sci.
+  \textbf{98} (1992), no.~2, 163--197.
+\bibitem{AS03} J.-P. Allouche and J. Shallit, \emph{Automatic sequences. Theory, applications, generalizations}, Cambridge
+  University Press, Cambridge, 2003.
+\bibitem{Artin} E. Artin, \emph{Quadratische K\"orper im Gebiete der h\"oheren Kongruenzen.~I},
+  Math. Z. \textbf{19} (1924), 153--206.
+\bibitem{Bad} D. Badziahin, \emph{Continued fractions of certain Mahler functions}, Acta Arith. \textbf{188} (2019),
+  no.~1, 53--81.
+\bibitem{BE22} D. Badziahin and C. Eggins, \emph{Badly approximable infinite products of quadratic polynomials},
+  \texttt{arXiv:2211.05915}, 2022.
+\bibitem{BHWY} Y. Bugeaud, G.-N. Han, Z.-Y. Wen and J.-Y. Yao, \emph{Hankel determinants, Pad\'e approximations, and
+  irrationality exponents}, Int. Math. Res. Not. IMRN (2016), no.~5, 1467--1496.
+\bibitem{DL87} J. Denef and L. Lipshitz, \emph{Algebraic power series and diagonals}, J. Number Theory \textbf{26} (1987), no.~1,
+  46--67.
+\bibitem{p113} Y.-J. Guo, G.-N. Han and W. Wu, \emph{Criteria for apwenian sequences},
+  Adv. Math. \textbf{389} (2021), Paper No. 107899, 37 pp.
+\bibitem{p84} G.-N. Han, \emph{Hankel determinant calculus for the Thue--Morse and related sequences},
+  J. Number Theory \textbf{147} (2015), 374--395.
+\bibitem{p94} G.-N. Han, \emph{Hankel continued fraction and its applications},
+  Adv. Math. \textbf{303} (2016), 295--321.
+\bibitem{HanStern} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}, preprint,
+  \texttt{arXiv:2612.26228}, 2026.
+\bibitem{HanMahler} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, preprint, 2026, 269~pp.
+\end{thebibliography}
+
+\end{document}
